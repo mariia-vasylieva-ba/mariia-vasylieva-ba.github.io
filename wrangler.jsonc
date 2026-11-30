@@ -1,0 +1,10 @@
+// Cloudflare Workers static site config. "name" must match the Worker project name in Cloudflare.
+{
+  "name": "mariiavasylieva",
+  "compatibility_date": "2026-11-30",
+  "assets": {
+    "directory": "./",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  }
+}
