@@ -25,6 +25,23 @@ var GOATCOUNTER_CODE = "defly";
   var dnt = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
   if (dnt === "1" || dnt === "yes") return;
 
+  /* ---------- Don't count yourself ----------
+     Open any page once with ?me=1 in each of your own browsers (laptop, phone):
+     that browser is then never counted. ?me=0 undoes it. The setting is per
+     browser and per domain, so repeat it after moving to a new domain. */
+  try {
+    var meParams = new URLSearchParams(location.search);
+    var me = meParams.get("me");
+    if (me === "1") localStorage.setItem("mv-me", "1");
+    if (me === "0") localStorage.removeItem("mv-me");
+    if (me !== null) {
+      meParams.delete("me");
+      var meRest = meParams.toString();
+      history.replaceState(null, "", location.pathname + (meRest ? "?" + meRest : "") + location.hash);
+    }
+    if (localStorage.getItem("mv-me") === "1") return;
+  } catch (e) { /* storage blocked: count as normal */ }
+
   var endpoint = "https://" + GOATCOUNTER_CODE + ".goatcounter.com/count";
 
   /* ---------- Per-recipient links ----------
