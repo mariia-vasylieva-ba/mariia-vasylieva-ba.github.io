@@ -58,6 +58,16 @@ Until that string is filled in the file does nothing at all – no requests, no 
 
 Events show up under the *Events* tab of the dashboard. Your own local previews are never counted (`localhost` and `file://` are skipped), and visitors who send a Do Not Track header are skipped too.
 
+## Blog
+
+`/blog/` holds posts first published on LinkedIn. The pages are generated, so edit the source, not the HTML:
+
+- `tools/blog/blog_posts.py`: one entry per post (title, date, tag, excerpt, body HTML); posts with `series=True` form the Build in public series linked from the AI OS case study
+- `tools/blog/blog.css`: blog styles, copied into the end of `styles.css`
+- Rebuild with `python3 tools/blog/blog_build.py .` from the repo root. It writes `blog/`, adds the Blog link to every page's menu, the Writing strip on the home page and the build diary on the AI OS case study. Safe to run again.
+
+`tools/` is not published (see `.assetsignore`).
+
 ## Deploy
 
 Push to `main`. Cloudflare rebuilds https://mariiavasylieva.com within a minute or two, and GitHub Pages updates the old address, which forwards visitors to the new domain. Work on a branch first if you want to look before going live: with Preview URLs switched on in Cloudflare, each branch gets its own preview link.

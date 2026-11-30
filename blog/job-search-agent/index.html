@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>if(/\.github\.io$/.test(location.hostname)){location.replace("https://mariiavasylieva.com"+location.pathname+location.search+location.hash);}</script>
+<link rel="canonical" href="https://mariiavasylieva.com/blog/job-search-agent/">
+<meta property="og:url" content="https://mariiavasylieva.com/blog/job-search-agent/">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>From an hour per application to two in 15 minutes · Mariia Vasylieva</title>
+<meta name="description" content="Tailoring one CV used to take me at least 30 minutes. A full application took about an hour. So I sketched an agent, then checked whether someone had already built it.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="From an hour per application to two in 15 minutes · Mariia Vasylieva">
+<meta property="og:description" content="Tailoring one CV used to take me at least 30 minutes. A full application took about an hour. So I sketched an agent, then checked whether someone had already built it.">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0F3D4C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../js/analytics.js" defer></script>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <nav class="nav" aria-label="Main">
+    <a class="nav-name" href="../../">Mariia&nbsp;Vasylieva</a>
+    <div class="nav-links">
+      <a href="../../#work">Work</a>
+      <a href="../../blog/" aria-current="page">Blog</a>
+      <a href="../../#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+<article>
+<header class="case-hero post-hero">
+  <div class="container" data-stagger>
+    <p class="eyebrow">Build in public · November 2026 · 3 min read</p>
+    <h1>From an hour per application to two in 15 minutes</h1>
+  </div>
+</header>
+<div class="narrative">
+  <div class="container">
+    <div class="prose post-body">
+
+<p>Tailoring one CV used to take me at least 30 minutes. A full application took about an hour ⏳</p>
+<p>Find the role, research the company, rewrite the bullet points, cut what isn't relevant, proofread, submit. Even with a master CV for each target role, I couldn't skip any of it.</p>
+<p>The time wasn't the worst part. The research was. You read about a company's values, you start to picture yourself there, and then you never hear back 😅 After a while my pace slowed right down.</p>
+
+<div class="glance post-glance">
+  <div class="stat"><span class="stat-number">~1 hr</span><span class="stat-label">per application before: tailoring, research, proofreading</span></div>
+  <div class="stat"><span class="stat-number">2 in 15<span class="stat-small"> min</span></span><span class="stat-label">tailored, scored and reviewed applications, last time</span></div>
+  <div class="stat"><span class="stat-number">~9<span class="stat-small"> cents</span></span><span class="stat-label">per GPT review, on top of two subscriptions I already had</span></div>
+</div>
+<h2>Build or buy</h2>
+<p>So I sketched what I wanted: one agent to score my fit, one to tailor my CV, and a second AI to review the result independently. With strict checks, so nothing gets invented.</p>
+<p>Before building anything, I checked whether someone had already done it. Within minutes I found <a href="https://github.com/MadsLorentzen/ai-job-search">ai-job-search</a> by <a href="https://www.linkedin.com/in/mads-lorentzen/">Mads Lorentzen, PhD</a>: fresh, MIT-licensed and doing most of what I'd planned 🎯</p>
+<p>It was built for the Danish job market, so I copied it to a private repo and adapted it in a day:</p>
+<ul>
+  <li>UK job boards and UK hiring norms</li>
+  <li>It reads my job-alert emails twice a week and shows me the top 5 roles</li>
+  <li>LinkedIn can't be scraped, so I paste those roles into the chat and get a fit score</li>
+  <li>Claude drafts the CV and cover letter, GPT reviews them, Claude applies the fixes</li>
+  <li>CV facts come from one file only. No invented numbers, titles or experience</li>
+</ul>
+<h2>My new process</h2>
+<p>I look at the shortlist, pick the roles I like, type /apply, and get a reviewed CV and cover letter back. Then I submit myself.</p>
+<p>The result: last time I applied to two roles in 15 minutes, both tailored, scored and reviewed 🚀 The agent filters out the roles that don't fit, so I save my time and energy for the ones that do, and for interview prep.</p>
+<p>The cost: two subscriptions I already had (about £38 a month together), plus the OpenAI API for GPT reviews. One review costs about 9 cents, so a $10 top-up lasts a long time 💸</p>
+<h2>What I keep tweaking</h2>
+<ul>
+  <li>Every portfolio link in my CVs now carries a company tag, so I can see which applications led to a visit</li>
+  <li>Next, I'm testing whether the agent can find LinkedIn roles on the company's own careers page, so the scored shortlist is waiting for me before I even open it</li>
+</ul>
+<p>Honestly, this has been so much fun 😄 I'm genuinely impressed by what these tools can do, and I love experimenting with them. I've already seen a real productivity boost, and I can see plenty more to improve, so I'll keep going. Next on my list is connecting this agent to my AI OS, so my morning report covers the job search too.</p>
+<p>This isn't a product or a "do it like me" guide. It's a setup that works for me, and I'm sharing it simply because I'm excited about it ✨</p>
+<p>🙏 Thank you <a href="https://www.linkedin.com/in/mads-lorentzen/">Mads Lorentzen, PhD</a>, for sharing your work openly.</p>
+
+      <p class="post-origin">First posted on <a href="https://www.linkedin.com/in/mariia-vasylieva/recent-activity/all/" target="_blank" rel="noopener">LinkedIn<svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a></p>
+    </div>
+
+<aside class="series-box reveal" aria-label="Build in public series">
+  <p class="series-label">Build in public</p>
+  <p>This post is part of my build diary for my personal AI operating system.</p>
+  <ul><li><a href="../ai-second-brain/">My AI second brain</a></li><li><strong>From an hour per application to two in 15 minutes</strong> (you are here)</li><li><a href="../junior-reminder-bot/">Junior, the bot that does the nagging</a></li></ul>
+  <p><a class="series-case" href="../../ai-operating-system/">Read the case study: what it does and what changed<svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a></p>
+</aside>
+  </div>
+</div>
+</article>
+<nav class="pager" aria-label="Post navigation">
+  <div class="container pager-grid">
+    <a class="prev" href="../ai-second-brain/"><span class="dir"><svg class="ph ph-flip" viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg> Older post</span><span class="dest">My AI second brain</span></a>
+    <a class="next" href="../talking-to-ai/"><span class="dir">Newer post <svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span><span class="dest">I&#x27;ve stopped typing to AI. I just talk to it now</span></a>
+  </div>
+</nav>
+</main>
+
+<footer class="site-footer" id="contact" aria-labelledby="contact-heading">
+  <div class="container">
+    <h2 id="contact-heading">Get in touch</h2>
+    <p class="footer-line">If any of this sounds like the kind of help your team needs, I'd love to hear from you.</p>
+    <div class="contact-links">
+      <a class="btn-primary" href="mailto:mariia.vasilyeva@gmail.com">Email me about a role</a><span class="contact-email">mariia.vasilyeva@gmail.com</span>
+      <a href="https://www.linkedin.com/in/mariia-vasylieva/" target="_blank" rel="noopener">LinkedIn<svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a>
+    </div>
+    <p class="footer-meta">Mariia Vasylieva · Brighton, UK · No cookies; anonymous visit counts only.</p>
+  </div>
+</footer>
+
+<script src="../../js/main.js"></script>
+</body>
+</html>
