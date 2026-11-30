@@ -46,7 +46,7 @@ var GOATCOUNTER_CODE = "defly";
 
   /* ---------- Per-recipient links ----------
      Send each company or recruiter their own link, e.g.
-       https://mariia-vasylieva-ba.github.io/?r=payuk
+       https://mariiavasylieva.com/?r=payuk
      The label is remembered for the rest of that visit (sessionStorage),
      so later events say who did them: "ref-payuk", "ref-payuk:read-kyc-configuration".
      The ?r= part is removed from the address bar before the pageview is

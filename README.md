@@ -1,6 +1,6 @@
 # Mariia Vasylieva · BA Portfolio (v3)
 
-Static multi-page site for GitHub Pages. No build step and no JS libraries: plain HTML, one stylesheet and one small script.
+Static multi-page site, live at **https://mariiavasylieva.com** (Cloudflare Workers, deployed automatically from `main` using `wrangler.jsonc`). The old address `mariia-vasylieva-ba.github.io` still works and forwards every page, including `?r=` labels, to the new domain. No build step and no JS libraries: plain HTML, one stylesheet and one small script.
 
 ## Brand
 
@@ -50,21 +50,15 @@ Until that string is filled in the file does nothing at all – no requests, no 
 - **Pageviews**, with referrer, so you can tell a LinkedIn click from a recruiter following a link in an application.
 - **`contact-email` / `contact-linkedin`** events when someone clicks your email address or LinkedIn link, the signal that the site actually did its job.
 - **`read-<page>`** once a visitor has scrolled through 75% of a page (`read-kyc-configuration`, `read-home`, …), which separates a real read from a bounce.
-- **`ref-<label>`** when someone opens a personal link such as `https://mariia-vasylieva-ba.github.io/?r=payuk` (works on any page). The label sticks for the rest of that visit, so you also get `ref-payuk:read-support-workload`, `ref-payuk:contact-email` and so on. The `?r=` part is stripped from the address bar before the pageview is counted. Use lowercase letters, digits and dashes for labels; one label per company or recruiter.
+- **`ref-<label>`** when someone opens a personal link such as `https://mariiavasylieva.com/?r=payuk` (works on any page). The label sticks for the rest of that visit, so you also get `ref-payuk:read-support-workload`, `ref-payuk:contact-email` and so on. The `?r=` part is stripped from the address bar before the pageview is counted. Use lowercase letters, digits and dashes for labels; one label per company or recruiter.
 
-**Not counting yourself:** open any page once with `?me=1` (for example `https://mariia-vasylieva-ba.github.io/?me=1`) in each of your own browsers. That browser is never counted again; `?me=0` undoes it. It is stored per browser and per domain, so repeat it on a new domain.
+**Not counting yourself:** open any page once with `?me=1` (for example `https://mariiavasylieva.com/?me=1`) in each of your own browsers. That browser is never counted again; `?me=0` undoes it. It is stored per browser and per domain, so repeat it on a new domain.
 
 Events show up under the *Events* tab of the dashboard. Your own local previews are never counted (`localhost` and `file://` are skipped), and visitors who send a Do Not Track header are skipped too.
 
 ## Deploy
 
-Copy everything into the root of your `mariia-vasylieva-ba.github.io` repo:
-
-```
-git add .
-git commit -m "Describe your change"
-git push
-```
+Push to `main`. Cloudflare rebuilds https://mariiavasylieva.com within a minute or two, and GitHub Pages updates the old address, which forwards visitors to the new domain. Work on a branch first if you want to look before going live: with Preview URLs switched on in Cloudflare, each branch gets its own preview link.
 
 ## Swapping the photo later
 
