@@ -1,33 +1,42 @@
-# Mariia Vasylieva · BA Portfolio (v2)
+# Mariia Vasylieva · BA Portfolio (v3)
 
-Static multi-page site for GitHub Pages. No build step; the animation libraries are bundled locally so there are no external JS dependencies.
+Static multi-page site for GitHub Pages. No build step and no JS libraries: plain HTML, one stylesheet and one small script.
+
+## Brand
+
+- **Colours:** petrol `#0F3D4C` (main) and raspberry `#E35D86` (accent) on a light ground `#F6F7F7`. All colours live as CSS variables at the top of `styles.css`.
+- **Type:** Geist only, no italics.
+- **Signature:** the home page animation, where scattered, tangled requests settle into a funnel with one outcome ("from chaos to structure"). It is drawn by `js/main.js` into `<svg id="weave">`.
+- **Rules:** layout, spacing, radius and motion follow the Design Values of the [redesign skill](https://github.com/elayadesign/redesign-skill): a closed spacing scale (2 to 96px), Tailwind type and radius steps, the easing curve `cubic-bezier(0.22, 1, 0.36, 1)`, sentence case headings, no hyphens in copy.
 
 ## Structure
 
 ```
-index.html                      Home: hero, 4 case-study tiles, About, contact
-disaster-recovery/index.html    Case study 1
-support-workload/index.html     Case study 2
-planning-system/index.html      Case study 3
-kyc-configuration/index.html    Case study 4
-styles.css                      Shared design system (light + warm-dark themes)
-js/main.js                      Interactions (theme, smooth scroll, animations)
-js/analytics.js                 Visit + event tracking (off until you add your code)
-js/vendor/                      GSAP, ScrollTrigger, Lenis (bundled, minified)
-assets/mariia.jpg               Portrait (already cropped + optimised)
+index.html                      Home: hero with funnel animation, 5 case-study tiles, About, contact
+support-workload/index.html     Case study: reducing engineering support load
+planning-system/index.html      Case study: planning system for the department
+ai-operating-system/index.html  Case study: personal AI operating system
+kyc-configuration/index.html    Case study: KYC configuration
+disaster-recovery/index.html    Case study: disaster recovery framework
+close-brothers/index.html       Tailored page for one application (noindex)
+styles.css                      Shared design system (brand variables at the top)
+js/main.js                      Header state, scroll reveals, stat counters, diagram draw-in, hero animation
+js/analytics.js                 GoatCounter visit + event tracking
+favicon.svg                     "MV" monogram in petrol
+assets/mariia.jpg               Portrait
 ```
 
-Case study URLs on the live site: `/disaster-recovery/`, `/support-workload/`, `/planning-system/`, `/kyc-configuration/` – each cleanly shareable in applications.
+Case study URLs: `/support-workload/`, `/planning-system/`, `/ai-operating-system/`, `/kyc-configuration/`, `/disaster-recovery/`, each cleanly shareable in applications.
 
 ## What the motion layer does
 
-Smooth inertia scrolling (Lenis), choreographed hero entrances and scroll-triggered section reveals (GSAP + ScrollTrigger), animated stat counters on each case study's "at a glance" strip, diagrams that draw themselves in as you scroll to them, soft page fades between pages in supporting browsers, hover micro-interactions on tiles. Everything is skipped automatically for `prefers-reduced-motion`, and the site works fully with JavaScript disabled (content is pre-rendered).
+The hero funnel animation on the home page, hero text rising in on load, sections fading up once as they scroll into view (IntersectionObserver, no scroll listeners), animated stat counters on each case study's "at a glance" strip, diagrams that draw themselves in, soft page fades between pages in supporting browsers, and hover and press states on tiles and buttons. Under `prefers-reduced-motion` movement becomes a plain fade and the funnel shows its final state. The site works fully with JavaScript disabled (content is pre-rendered).
 
 ## Optional switches (off by default)
 
 **Intro video:** in `index.html`, find the `.video-slot` element in the About section. Delete the `hidden` attribute and put your YouTube video ID in `data-youtube-id` (the part after `watch?v=` in the URL). It renders as a click-to-play thumbnail using youtube-nocookie.com, so no YouTube cookies load until a visitor clicks play.
 
-**Analytics:** all five pages already load `js/analytics.js`. It uses [GoatCounter](https://www.goatcounter.com) – free, cookieless, and no personal data, so the site needs no cookie banner. It is switched off until you do one thing:
+**Analytics:** every page loads `js/analytics.js`. It uses [GoatCounter](https://www.goatcounter.com) – free, cookieless, and no personal data, so the site needs no cookie banner. It is switched off until you do one thing:
 
 1. Create a free account at goatcounter.com and pick a code (say `mariia`, giving you a dashboard at `https://mariia.goatcounter.com`).
 2. Put that code between the quotes at the top of `js/analytics.js`:
@@ -51,7 +60,7 @@ Copy everything into the root of your `mariia-vasylieva-ba.github.io` repo:
 
 ```
 git add .
-git commit -m "Portfolio v2: separate case study pages + motion"
+git commit -m "Describe your change"
 git push
 ```
 
