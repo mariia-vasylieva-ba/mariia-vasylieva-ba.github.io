@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>if(/\.github\.io$/.test(location.hostname)){location.replace("https://mariiavasylieva.com"+location.pathname+location.search+location.hash);}</script>
+<link rel="canonical" href="https://mariiavasylieva.com/blog/junior-reminder-bot/">
+<meta property="og:url" content="https://mariiavasylieva.com/blog/junior-reminder-bot/">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Junior, the bot that does the nagging · Mariia Vasylieva</title>
+<meta name="description" content="I&#x27;ve delegated the household reminders to a bot called Junior. Now it does the nagging, and I get to be the nice one.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Junior, the bot that does the nagging · Mariia Vasylieva">
+<meta property="og:description" content="I&#x27;ve delegated the household reminders to a bot called Junior. Now it does the nagging, and I get to be the nice one.">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0F3D4C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../js/analytics.js" defer></script>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <nav class="nav" aria-label="Main">
+    <a class="nav-name" href="../../">Mariia&nbsp;Vasylieva</a>
+    <div class="nav-links">
+      <a href="../../#work">Work</a>
+      <a href="../../blog/" aria-current="page">Blog</a>
+      <a href="../../#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+<article>
+<header class="case-hero post-hero">
+  <div class="container" data-stagger>
+    <p class="eyebrow">Build in public · November 2026 · 2 min read</p>
+    <h1>Junior, the bot that does the nagging</h1>
+  </div>
+</header>
+<div class="narrative">
+  <div class="container">
+    <div class="prose post-body">
+
+<p>I've delegated the household reminders to a bot called Junior 🤖 Now it does the nagging, and I get to be the nice one.</p>
+<p>My husband and I chat on Telegram, so that's where reminders about bins, vet visits and small chores work best. He kindly agreed to be Junior's first user, and he turned out to be an excellent tester.</p>
+<p>I'd built a small Telegram bot earlier, but it only ran while my laptop was on, so I gave it this new job.</p>
+<h2>Version one: GitHub Actions</h2>
+<p>On paper it checked for reminders about 30 times a day. In reality it ran 3 or 4 times a day, because scheduled runs kept getting skipped. That's fine for "sometime this week", but no good for "tonight at 7". Then it lost a ✅ press: my husband did the job, tapped the button, and the bot never heard about it 😅</p>
+<h2>Version two: Cloudflare Workers</h2>
+<p>It wakes up every 15 minutes during the day and handles the button instantly. The free plan covers it many times over, since it uses about 100 requests a day out of 100,000.</p>
+
+<figure class="post-figure">
+  <ol class="flow" aria-label="How Junior works">
+    <li class="flow-step flow-me"><strong>Me, by voice</strong><span>"Remind my husband on Friday at 6pm to order cat food"</span></li>
+    <li class="flow-arrow">any AI assistant</li>
+    <li class="flow-step"><strong>Claude or ChatGPT</strong><span>adds it to REMINDERS.yaml in my brain</span></li>
+    <li class="flow-arrow">commit</li>
+    <li class="flow-step"><strong>GitHub Actions</strong><span>tests, builds and deploys the bot</span></li>
+    <li class="flow-arrow">deploy</li>
+    <li class="flow-step flow-strong"><strong>Junior on Cloudflare</strong><span>wakes every 15 min and sends it on time</span></li>
+    <li class="flow-arrow">Friday, 6pm</li>
+    <li class="flow-step flow-tg"><strong>Telegram: husband</strong><span class="flow-msg">Order cat food <b>Done</b></span></li>
+    <li class="flow-split">
+      <div><p class="flow-arrow">taps Done</p><p class="flow-step"><strong>Junior</strong><span>records it as done</span></p><p class="flow-arrow">&nbsp;</p><p class="flow-step flow-me"><strong>Telegram: me</strong><span>"Husband: order cat food, done"</span></p></div>
+      <div><p class="flow-arrow">no tap</p><p class="flow-step"><strong>Junior</strong><span>asks again until it's done, up to 6 times</span></p></div>
+    </li>
+  </ol>
+  <figcaption>How Junior works, from a sentence I say out loud to a tap on the Done button.</figcaption>
+</figure>
+<h2>No app to open</h2>
+<p>I don't open any app to set a reminder. I tell any of my AI assistants, in plain words, something like "remind my husband on Friday at 6pm to order cat food, and repeat every two hours until it's done". The AI adds it to a file in my AI OS, the bot redeploys itself, and the reminder arrives in Telegram with a ✅ button. When he taps it, I get a message. No more "did you do it?" 😄</p>
+<p>I use it for my own reminders too, with the same ✅ button. Whichever AI I'm talking to, I say who the reminder is for, and Junior sends it to me or to my husband.</p>
+<p>It's a small automation, but it's one of my favourites so far.</p>
+<p>My husband reviewed and approved this post 😊</p>
+
+      <p class="post-origin">First posted on <a href="https://www.linkedin.com/in/mariia-vasylieva/recent-activity/all/" target="_blank" rel="noopener">LinkedIn<svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a></p>
+    </div>
+
+<aside class="series-box reveal" aria-label="Build in public series">
+  <p class="series-label">Build in public</p>
+  <p>This post is part of my build diary for my personal AI operating system.</p>
+  <ul><li><a href="../ai-second-brain/">My AI second brain</a></li><li><a href="../job-search-agent/">From an hour per application to two in 15 minutes</a></li><li><strong>Junior, the bot that does the nagging</strong> (you are here)</li></ul>
+  <p><a class="series-case" href="../../ai-operating-system/">Read the case study: what it does and what changed<svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a></p>
+</aside>
+  </div>
+</div>
+</article>
+<nav class="pager" aria-label="Post navigation">
+  <div class="container pager-grid">
+    <a class="prev" href="../talking-to-ai/"><span class="dir"><svg class="ph ph-flip" viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg> Older post</span><span class="dest">I&#x27;ve stopped typing to AI. I just talk to it now</span></a>
+    <a class="next" href="../bookmarks-skills-data-and-stanford/"><span class="dir">Newer post <svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span><span class="dest">Two things I&#x27;ve bookmarked: BA skills data and Stanford AI courses</span></a>
+  </div>
+</nav>
+</main>
+
+<footer class="site-footer" id="contact" aria-labelledby="contact-heading">
+  <div class="container">
+    <h2 id="contact-heading">Get in touch</h2>
+    <p class="footer-line">If any of this sounds like the kind of help your team needs, I'd love to hear from you.</p>
+    <div class="contact-links">
+      <a class="btn-primary" href="mailto:mariia.vasilyeva@gmail.com">Email me about a role</a><span class="contact-email">mariia.vasilyeva@gmail.com</span>
+      <a href="https://www.linkedin.com/in/mariia-vasylieva/" target="_blank" rel="noopener">LinkedIn<svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a>
+    </div>
+    <p class="footer-meta">Mariia Vasylieva · Brighton, UK · No cookies; anonymous visit counts only.</p>
+  </div>
+</footer>
+
+<script src="../../js/main.js"></script>
+</body>
+</html>
