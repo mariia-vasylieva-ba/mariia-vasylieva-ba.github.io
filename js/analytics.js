@@ -1,4 +1,4 @@
-/* Mariia Vasylieva · portfolio analytics (GoatCounter)
+/* Mariia Vasylieva · portfolio analytics (GoatCounter + Cloudflare Web Analytics)
    Privacy-friendly and cookieless, so the site needs no consent banner.
 
    ─────────────────────────────────────────────────────────────────────
@@ -41,6 +41,17 @@ var GOATCOUNTER_CODE = "defly";
     }
     if (localStorage.getItem("mv-me") === "1") return;
   } catch (e) { /* storage blocked: count as normal */ }
+
+  /* ---------- Cloudflare Web Analytics ----------
+     Overall traffic picture (visits, referrers, countries, page speed).
+     Loaded here rather than injected by Cloudflare, so ?me=1 skips it too. */
+  if (/(^|\.)mariiavasylieva\.com$/.test(host)) {
+    var cf = document.createElement("script");
+    cf.defer = true;
+    cf.src = "https://static.cloudflareinsights.com/beacon.min.js";
+    cf.setAttribute("data-cf-beacon", '{"token": "0e54f18f69ef462b84969be7614a2878"}');
+    document.head.appendChild(cf);
+  }
 
   var endpoint = "https://" + GOATCOUNTER_CODE + ".goatcounter.com/count";
 
