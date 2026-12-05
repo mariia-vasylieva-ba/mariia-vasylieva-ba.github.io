@@ -39,7 +39,12 @@ def head(title, desc, url, up, kind="website"):
 <meta property="og:title" content="{t}">
 <meta property="og:description" content="{d}">
 <meta property="og:type" content="{kind}">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://mariiavasylieva.com/assets/share-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mariia Vasylieva, senior business analyst: I help teams find where they lose time, and fix it.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mariiavasylieva.com/assets/share-card.png">
 <meta name="theme-color" content="#0F3D4C">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

@@ -6,7 +6,7 @@
 .post-grid .post-card:first-child .tile-meta,
 .post-grid .post-card:first-child p { color: rgb(255 255 255 / 0.78); }
 .post-grid .post-card:first-child .tile-cta { color: #FFFFFF; }
-.post-grid .post-card:first-child .tile-cta .ph { color: var(--bold-grad-to); }
+.post-grid .post-card:first-child .tile-cta .ph { color: var(--raspberry-light); }
 .post-grid--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .post-grid--three .post-card:first-child { grid-column: auto; }
 .post-card h2, .post-card h3 { font-size: 20px; letter-spacing: -0.01em; line-height: 28px; margin: 0; }
@@ -26,19 +26,19 @@
 .post-body .checks { list-style: none; padding: 0; }
 .post-body .checks li { padding: var(--sp-4) var(--sp-5); background: var(--s1); border-radius: var(--r-xl); }
 .post-origin { margin-top: var(--sp-9); padding-top: var(--sp-5); border-top: 1px solid var(--s3); font-size: 14px; line-height: 20px; color: var(--muted); }
-.post-origin a { display: inline-flex; align-items: center; gap: var(--sp-2); }
+.post-origin a { display: inline-flex; align-items: center; gap: var(--sp-2); min-height: 24px; }
 
 .post-figure { margin: var(--sp-8) 0; }
 .post-figure img { width: 100%; height: auto; display: block; border-radius: var(--r-3xl); }
 .post-figure figcaption { margin-top: var(--sp-4); font-size: 14px; line-height: 20px; color: var(--muted); }
 .post-glance { margin: var(--sp-8) 0; padding: var(--sp-6); background: var(--primary); border-top: 0; border-radius: var(--r-3xl); }
 .post-glance .stat-number { color: #FFFFFF; font-size: 36px; line-height: 40px; }
-.post-glance .stat-small { color: var(--bold-grad-to); }
+.post-glance .stat-small { color: var(--raspberry-light); }
 .post-glance .stat-label { color: rgb(255 255 255 / 0.78); }
 
 /* Brain diagram */
-.brain-diag { width: 100%; height: auto; display: block; padding: var(--sp-6); background: var(--primary); border-radius: var(--r-3xl); color: var(--bold-grad-to); }
-.brain-diag .b-line { fill: none; stroke: var(--bold-grad-to); stroke-width: 2; }
+.brain-diag { width: 100%; height: auto; display: block; padding: var(--sp-6); background: var(--primary); border-radius: var(--r-3xl); color: var(--raspberry-light); }
+.brain-diag .b-line { fill: none; stroke: var(--raspberry-light); stroke-width: 2; }
 .brain-diag .b-me { fill: #FFFFFF; }
 .brain-diag .b-obs { fill: var(--primary-soft); }
 .brain-diag .b-repo { fill: var(--secondary); }
@@ -47,12 +47,12 @@
 .brain-diag .b-t { font-family: var(--font); font-size: 18px; font-weight: 600; fill: var(--primary); }
 .brain-diag .b-s { font-family: var(--font); font-size: 13px; font-weight: 500; fill: var(--muted); }
 .brain-diag .b-on { fill: var(--on-secondary); }
-.brain-diag text.b-s:last-of-type { fill: var(--bold-grad-to); }
+.brain-diag text.b-s:last-of-type { fill: var(--raspberry-light); }
 
 /* Transcript bubbles */
 .tx { padding: var(--sp-7); background: var(--primary); border-radius: var(--r-3xl); color: #FFFFFF; }
 .tx p { margin: 0; }
-.tx-label { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--bold-grad-to); margin-bottom: var(--sp-3) !important; }
+.tx-label { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--raspberry-light); margin-bottom: var(--sp-3) !important; }
 .tx-right { text-align: right; }
 .tx-bubble { padding: var(--sp-4) var(--sp-5); border-radius: var(--r-2xl); font-size: 18px; line-height: 28px; margin-bottom: var(--sp-6) !important; }
 .tx-said { background: #FFFFFF; color: var(--ink); max-width: 90%; }
@@ -74,8 +74,8 @@
 .flow-tg strong { color: var(--on-secondary); }
 .flow-msg { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-4); margin-top: var(--sp-2); padding: var(--sp-3) var(--sp-4); background: #FFFFFF; border-radius: var(--r-lg); color: var(--ink) !important; font-size: 16px !important; }
 .flow-msg b { padding: var(--sp-1) var(--sp-3); background: var(--primary); color: #FFFFFF; border-radius: var(--r-lg); font-size: 14px; font-weight: 600; }
-.flow-arrow { position: relative; padding: var(--sp-3) 0 var(--sp-3) var(--sp-8); font-size: 13px; line-height: 16px; color: var(--bold-grad-to); margin: 0; }
-.flow-arrow::before { content: ""; position: absolute; left: var(--sp-6); top: var(--sp-2); bottom: var(--sp-2); width: 2px; background: var(--bold-grad-to); border-radius: var(--r-full); }
+.flow-arrow { position: relative; padding: var(--sp-3) 0 var(--sp-3) var(--sp-8); font-size: 13px; line-height: 16px; color: var(--raspberry-light); margin: 0; }
+.flow-arrow::before { content: ""; position: absolute; left: var(--sp-6); top: var(--sp-2); bottom: var(--sp-2); width: 2px; background: var(--raspberry-light); border-radius: var(--r-full); }
 .flow-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5); }
 
 /* Quote card */
@@ -114,12 +114,5 @@
   .tx-said, .tx-heard, .tx-got { max-width: 100%; }
   .flow-split { grid-template-columns: minmax(0, 1fr); }
   .brain-diag { padding: var(--sp-3); }
-}
-@media (max-width: 480px) {
-  .site-header { padding: 0 var(--sp-3); }
-  .nav { padding-left: var(--sp-4); padding-right: var(--sp-2); gap: var(--sp-3); }
-  .nav-name { font-size: 15px; white-space: nowrap; }
-  .nav-links { gap: 0; }
-  .nav-links a { padding: var(--sp-3) 6px; font-size: 14px; }
 }
 /* ---------- End blog ---------- */
