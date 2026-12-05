@@ -3,15 +3,15 @@
 .post-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5); align-items: start; }
 .post-grid .post-card:first-child { grid-column: 1 / -1; background: var(--wide-bg); color: #FFFFFF; }
 .post-grid .post-card:first-child:hover { background: var(--primary); }
-.post-grid .post-card:first-child .tile-org,
+.post-grid .post-card:first-child .tile-meta,
 .post-grid .post-card:first-child p { color: rgb(255 255 255 / 0.78); }
 .post-grid .post-card:first-child .tile-cta { color: #FFFFFF; }
 .post-grid .post-card:first-child .tile-cta .ph { color: var(--bold-grad-to); }
 .post-grid--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .post-grid--three .post-card:first-child { grid-column: auto; }
-.post-card h3 { font-size: 20px; line-height: 28px; margin: 0; }
-.post-grid .post-card:first-child h3 { font-size: 30px; line-height: 36px; max-width: 680px; }
-.post-grid--three .post-card:first-child h3 { font-size: 20px; line-height: 28px; }
+.post-card h2, .post-card h3 { font-size: 20px; letter-spacing: -0.01em; line-height: 28px; margin: 0; }
+.post-grid .post-card:first-child h2, .post-grid .post-card:first-child h3 { font-size: 30px; line-height: 36px; max-width: 680px; }
+.post-grid--three .post-card:first-child h2, .post-grid--three .post-card:first-child h3 { font-size: 20px; line-height: 28px; }
 
 .writing { padding: var(--sp-12) 0 0; }
 .writing-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-5); margin-bottom: var(--sp-6); }
@@ -107,7 +107,7 @@
 
 @media (max-width: 860px) {
   .post-grid, .post-grid--three { grid-template-columns: minmax(0, 1fr); }
-  .post-grid .post-card:first-child h3 { font-size: 24px; line-height: 32px; }
+  .post-grid .post-card:first-child h2, .post-grid .post-card:first-child h3 { font-size: 24px; line-height: 32px; }
   .writing-head h2 { font-size: 30px; line-height: 36px; }
   .post-quote p { font-size: 30px; line-height: 36px; }
   .tx, .flow, .post-quote { padding: var(--sp-5); }

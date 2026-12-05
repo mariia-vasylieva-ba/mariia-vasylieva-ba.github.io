@@ -85,26 +85,25 @@ def foot(up):
 """
 
 
-def card(p, prefix):
+def card(p, prefix, h="h3"):
     mins = max(1, round(words(p["body"]) / 200))
     return f"""      <a class="tile post-card" href="{prefix}{p['slug']}/">
-        <span class="tile-org">{p['tag']} · {p['date']} · {mins} min read</span>
-        <h3>{html.escape(p['title'])}</h3>
+        <{h}>{html.escape(p['title'])}</{h}>
         <p>{html.escape(p['excerpt'])}</p>
+        <span class="tile-meta">{p['tag']} · {p['date']} · {mins} min read</span>
         <span class="tile-cta">Read post{ARROW_R}</span>
       </a>"""
 
 
 # ---------- Blog index ----------
 os.makedirs(os.path.join(site, "blog"), exist_ok=True)
-cards = "\n".join(card(p, "") for p in POSTS)
+cards = "\n".join(card(p, "", "h2") for p in POSTS)
 index = head("Blog · Mariia Vasylieva",
              "Notes from a business analyst: building my own AI tools in public, testing products, and what I'm reading and learning.",
              f"{DOMAIN}/blog/", "../") + f"""
 <main id="main">
 <section class="case-hero blog-hero">
   <div class="container" data-stagger>
-    <p class="eyebrow">Blog</p>
     <h1>Notes from the messy middle</h1>
     <p class="case-lede">What I'm building, testing and learning as a business analyst: my own AI tools, built in public, and the products and books that changed how I work.</p>
   </div>
@@ -145,8 +144,8 @@ for i, p in enumerate(POSTS):
 <article>
 <header class="case-hero post-hero">
   <div class="container" data-stagger>
-    <p class="eyebrow">{p['tag']} · {p['date']} · {mins} min read</p>
     <h1>{html.escape(p['title'])}</h1>
+    <p class="case-meta">{p['tag']} · {p['date']} · {mins} min read</p>
   </div>
 </header>
 <div class="narrative">

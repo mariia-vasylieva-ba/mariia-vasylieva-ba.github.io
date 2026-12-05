@@ -6,6 +6,7 @@ Static multi-page site, live at **https://mariiavasylieva.com** (Cloudflare Work
 
 - **Colours:** petrol `#0F3D4C` (main) and raspberry `#E35D86` (accent) on a light ground `#F6F7F7`. All colours live as CSS variables at the top of `styles.css`.
 - **Type:** Geist only, no italics.
+- **Raspberry means a result:** it marks "fix it." in the hero, the big result on each case study tile, and the lead outcome in each "What changed" band. Everything else stays petrol and ink. No gradient text, no labels above headings (meta lines sit under the title).
 - **Signature:** the home page animation, where scattered, tangled requests settle into a funnel with one outcome ("from chaos to structure"). It is drawn by `js/main.js` into `<svg id="weave">`.
 - **Rules:** layout, spacing, radius and motion follow the Design Values of the [redesign skill](https://github.com/elayadesign/redesign-skill): a closed spacing scale (2 to 96px), Tailwind type and radius steps, the easing curve `cubic-bezier(0.22, 1, 0.36, 1)`, sentence case headings, no hyphens in copy.
 
