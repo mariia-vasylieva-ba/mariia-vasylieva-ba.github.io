@@ -75,7 +75,7 @@ def foot(up):
       <a class="btn-primary" href="mailto:mariia.vasilyeva@gmail.com">Email me about a role</a><span class="contact-email">mariia.vasilyeva@gmail.com</span>
       <a href="https://www.linkedin.com/in/mariia-vasylieva/" target="_blank" rel="noopener">LinkedIn{ARROW_UR}</a>
     </div>
-    <p class="footer-meta">Mariia Vasylieva · Brighton, UK · No cookies; anonymous visit counts only.</p>
+    <p class="footer-meta">Mariia Vasylieva · Brighton, UK</p>
   </div>
 </footer>
 

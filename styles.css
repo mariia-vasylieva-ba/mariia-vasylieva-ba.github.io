@@ -410,6 +410,11 @@ ol.criteria .criteria-key { background: var(--secondary-soft); border-radius: va
 .gap .gap-did { margin: 0; padding-top: var(--sp-4); border-top: 1px solid var(--s3); color: var(--muted); }
 .gap-did strong { color: var(--ink); font-weight: 600; }
 
+/* Evidence screenshot in the outcome band */
+.evidence { margin: var(--sp-9) 0 0; max-width: 760px; }
+.evidence img { display: block; width: 100%; height: auto; border-radius: var(--r-2xl); background: #FFFFFF; box-shadow: 0 24px 48px -20px rgb(0 0 0 / 0.45); }
+.evidence figcaption { margin-top: var(--sp-4); font-size: 14px; line-height: 20px; color: rgb(255 255 255 / 0.78); }
+
 /* 404 page */
 .tile-404 { font-size: 24px; line-height: 32px; letter-spacing: -0.02em; margin: 0; }
 
