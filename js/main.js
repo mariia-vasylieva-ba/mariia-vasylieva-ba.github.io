@@ -23,6 +23,38 @@
     headerIO.observe(sentinel);
   }
 
+  /* Home page: the nav shows which section you are reading (case studies, writing, about, contact) */
+  var navMap = { work: 'a[href="#work"]', writing: 'a[href="blog/"]', about: 'a[href="#about"]', contact: 'a[href="#contact"]' };
+  var navLinks = document.querySelector(".nav-links");
+  if (navLinks && hasIO && document.getElementById("work")) {
+    var current = null;
+    var setCurrent = function (id) {
+      if (id === current) return;
+      current = id;
+      navLinks.querySelectorAll("a").forEach(function (a) { a.classList.remove("is-current"); });
+      var link = id && navLinks.querySelector(navMap[id]);
+      if (link) link.classList.add("is-current");
+    };
+    var visible = {};
+    var navIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { visible[e.target.id] = e.isIntersecting; });
+      var order = ["contact", "about", "writing", "work"];   /* the lowest visible section wins */
+      var hit = visible.end ? "contact" : null;
+      if (!hit) for (var i = 0; i < order.length; i++) { if (visible[order[i]]) { hit = order[i]; break; } }
+      setCurrent(hit);
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    Object.keys(navMap).forEach(function (id) { var s = document.getElementById(id); if (s) navIO.observe(s); });
+    /* At the very bottom the short footer never reaches the middle band: mark Contact there */
+    var end = document.createElement("div");
+    end.style.cssText = "height:1px;";
+    document.body.appendChild(end);
+    new IntersectionObserver(function (entries) {
+      visible.end = entries[0].isIntersecting;
+      if (visible.end) setCurrent("contact");
+      else navIO.takeRecords();
+    }).observe(end);
+  }
+
   /* Hero entrance: children rise one after another, about 80ms apart */
   var staggers = document.querySelectorAll("[data-stagger]");
   staggers.forEach(function (root) {
@@ -236,8 +268,19 @@
   function play() {
     if (raf) cancelAnimationFrame(raf);
     while (svg.firstChild) svg.removeChild(svg.firstChild);
+    svg.style.transition = "";
+    svg.style.opacity = "";
     var v = buildFunnel(colours());
-    if (reduced) { v.draw(1); v.morph(1); v.reveal(1); return; }
+    if (reduced) {
+      /* No movement: show the tangle, then cross-fade to the funnel. */
+      v.draw(1);
+      svg.style.transition = "opacity 400ms linear";
+      setTimeout(function () {
+        svg.style.opacity = "0";
+        setTimeout(function () { v.morph(1); v.reveal(1); svg.style.opacity = "1"; }, 420);
+      }, 1200);
+      return;
+    }
     var D = 1300, H = 500, M = 1800, R = 500, t0 = null;
     function frame(ts) {
       if (t0 === null) t0 = ts;
@@ -250,5 +293,34 @@
     raf = requestAnimationFrame(frame);
   }
 
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(play); else play();
+  /* Start only when someone can see it. Safari can load a page in the background
+     (address-bar preloading, tabs opened from other apps) and run the animation
+     before the page is shown, so the visitor only ever saw the final funnel.
+     Wait until the page is visible, not prerendering, and the drawing is on screen. */
+  var started = false, onScreen = !("IntersectionObserver" in window), fontsDone = false;
+  function canStart() {
+    return !started && fontsDone && onScreen && document.visibilityState === "visible" && !document.prerendering;
+  }
+  function tryStart() { if (canStart()) { started = true; play(); } }
+
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      onScreen = entries[0].isIntersecting;
+      tryStart();
+    }, { threshold: 0.35 }).observe(svg);
+  }
+  document.addEventListener("visibilitychange", tryStart);
+  document.addEventListener("prerenderingchange", tryStart);
+  /* Coming back with the Back button: Safari restores the finished page from its cache. Replay. */
+  window.addEventListener("pageshow", function (e) {
+    if (e.persisted) { started = false; tryStart(); }
+  });
+
+  function fontsReady() { if (!fontsDone) { fontsDone = true; tryStart(); } }
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(fontsReady);
+    setTimeout(fontsReady, 1200); /* never wait on a slow font */
+  } else {
+    fontsReady();
+  }
 })();
