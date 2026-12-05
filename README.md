@@ -6,16 +6,18 @@ Static multi-page site, live at **https://mariiavasylieva.com** (Cloudflare Work
 
 - **Colours:** petrol `#0F3D4C` (main) and raspberry `#E35D86` (accent) on a light ground `#F6F7F7`. All colours live as CSS variables at the top of `styles.css`.
 - **Type:** Geist only, no italics.
+- **Raspberry means a result:** it marks "fix it." in the hero, the big result on each case study tile, and the lead outcome in each "What changed" band. Everything else stays petrol and ink. No gradient text, no labels above headings (meta lines sit under the title).
 - **Signature:** the home page animation, where scattered, tangled requests settle into a funnel with one outcome ("from chaos to structure"). It is drawn by `js/main.js` into `<svg id="weave">`.
 - **Rules:** layout, spacing, radius and motion follow the Design Values of the [redesign skill](https://github.com/elayadesign/redesign-skill): a closed spacing scale (2 to 96px), Tailwind type and radius steps, the easing curve `cubic-bezier(0.22, 1, 0.36, 1)`, sentence case headings, no hyphens in copy.
 
 ## Structure
 
 ```
-index.html                      Home: hero with funnel animation, 5 case-study tiles, About, contact
+index.html                      Home: hero with funnel animation, 6 case-study tiles, About, contact
 support-workload/index.html     Case study: reducing engineering support load
 planning-system/index.html      Case study: planning system for the department
 ai-operating-system/index.html  Case study: personal AI operating system
+signing-keys-api/index.html     Case study: a client API for signing keys (Form3)
 kyc-configuration/index.html    Case study: KYC configuration
 disaster-recovery/index.html    Case study: disaster recovery framework
 close-brothers/index.html       Tailored page for one application (noindex)
@@ -26,7 +28,7 @@ favicon.svg                     "MV" monogram in petrol
 assets/mariia.jpg               Portrait
 ```
 
-Case study URLs: `/support-workload/`, `/planning-system/`, `/ai-operating-system/`, `/kyc-configuration/`, `/disaster-recovery/`, each cleanly shareable in applications.
+Case study URLs: `/support-workload/`, `/planning-system/`, `/ai-operating-system/`, `/signing-keys-api/`, `/kyc-configuration/`, `/disaster-recovery/`, each cleanly shareable in applications.
 
 ## What the motion layer does
 

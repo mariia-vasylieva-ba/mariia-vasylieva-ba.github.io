@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>if(/\.github\.io$/.test(location.hostname)){location.replace("https://mariiavasylieva.com"+location.pathname+location.search+location.hash);}</script>
+<link rel="canonical" href="https://mariiavasylieva.com/signing-keys-api/">
+<meta property="og:url" content="https://mariiavasylieva.com/signing-keys-api/">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A client API for signing keys · Mariia Vasylieva</title>
+<meta name="description" content="Case study: shaping the Platform team's first client-facing API at Form3 with engineers. A read-only view of signing keys, shipped in the next release instead of about a year of refactoring.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="A client API for signing keys · Mariia Vasylieva">
+<meta property="og:description" content="Case study: shaping the Platform team's first client-facing API at Form3 with engineers. A read-only view of signing keys, shipped in the next release instead of about a year of refactoring.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0F3D4C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script src="../js/analytics.js" defer></script>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <nav class="nav" aria-label="Main">
+    <a class="nav-name" href="../">Mariia&nbsp;Vasylieva</a>
+    <div class="nav-links">
+      <a href="../#work" aria-current="page">Work</a>
+      <a href="../blog/">Blog</a>
+      <a href="../#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="case-hero">
+  <div class="container" data-stagger>
+    <h1>A client API for signing keys</h1>
+    <p class="case-meta">Form3 · API design, security and requirements</p>
+    <p class="case-lede">A client asked to manage its payment signing keys through the API. I worked with engineers to shape the Platform team's first client-facing endpoint: a narrow, read-only view that shipped in the next release instead of waiting about a year for full key management.</p>
+    <div class="glance">
+      <div class="stat">
+        <span class="stat-number">2 days <span class="stat-small">vs ~2 months</span></span>
+        <span class="stat-label">engineering estimate for the read-only view, against full key management that needed refactoring</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">~20 <span class="stat-small">of a few hundred</span></span>
+        <span class="stat-label">keys found outside the 3-month policy during the build, all resolved before release</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">1st</span>
+        <span class="stat-label">client-facing API endpoint built by the Platform team</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="narrative reveal">
+  <div class="container">
+    <h2>The problem</h2>
+    <div class="prose">
+      <p>Form3 is a payments platform. Every client signs its API requests with registered keys, and if a payment signing key expires, payments stop.</p>
+      <p>There was a process for updating keys, but clients could not see the keys registered to their own organisation. Any question about a key went through a support ticket, then Client Service, then the Platform team, who answered with a manual script.</p>
+      <p>One client asked for new functionality: to manage its registered keys through the API. I was the business analyst in the Platform team, where the keys were stored. Platform sits a layer below Form3's API layer, and the team had never built a client-facing API before.</p>
+    </div>
+  </div>
+</section>
+
+<section class="narrative reveal">
+  <div class="container">
+    <h2>What I did</h2>
+    <div class="prose">
+      <ol class="process">
+        <li>Ran discovery with engineers: how and where the keys were stored, and what a client could safely be shown.</li>
+        <li>Talked to the neighbouring API teams and confirmed that showing keys was outside their existing endpoints.</li>
+        <li>Gathered the technical options and estimates from engineers, and brought a recommendation to the product manager and Client Success.</li>
+        <li>Wrote the user story, acceptance criteria and endpoint documentation.</li>
+        <li>Brought InfoSec in early, validated the API in Postman, and coordinated security testing and release.</li>
+      </ol>
+    </div>
+
+    <h3>Three design questions shaped the requirements</h3>
+    <div class="table-wrap">
+      <table class="case-table">
+        <thead><tr><th scope="col">Question</th><th scope="col">What we found</th><th scope="col">Decision</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Ownership<span>Which API?</span></th><td>Keys stored in Platform; no suitable existing endpoint</td><td>A new endpoint owned by Platform</td></tr>
+          <tr><th scope="row">Data access<span>Which keys?</span></th><td>Client identity available through authentication</td><td>Return only the authenticated client's keys</td></tr>
+          <tr><th scope="row">Consistency<span>Which standards?</span></th><td>Existing Form3 API conventions</td><td>Standard paths, errors and signed authentication</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>A narrow scope was the right first step</h3>
+    <div class="prose">
+      <p>Full key management, as the client asked, needed refactoring: about two months as an initial estimate, which with our capacity meant next year. A read-only view was about two days of engineering. Doing nothing meant losing revenue, because the client was ready to pay. I took all three options to the product manager and recommended the read-only view.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="case-table case-table--options">
+        <thead><tr><th scope="col">Option</th><th scope="col">Estimate</th><th scope="col">Delivery</th><th scope="col">Risk and cost</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">A. Full key management</th><td>~2 months</td><td>Next year</td><td>High</td></tr>
+          <tr class="is-chosen"><th scope="row">B. Read-only view <span class="chosen">Recommended</span></th><td>~2 days</td><td>Next release</td><td>Low</td></tr>
+          <tr><th scope="row">C. Do nothing for now</th><td>None</td><td>None</td><td>Lost revenue</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">The product manager approved option B, Client Success offered it, and the client accepted.</p>
+  </div>
+</section>
+
+<aside class="pull reveal">
+  <p>Ask for a key that belongs to someone else, and the answer is "Not Found", exactly as for a key that doesn't exist.</p>
+</aside>
+
+<section class="narrative reveal">
+  <div class="container">
+    <h2>The user story</h2>
+    <div class="story">
+      <p><span class="story-k">As a</span> client using the Form3 API,</p>
+      <p><span class="story-k">I want</span> to see the signing keys registered for my organisation,</p>
+      <p><span class="story-k">so that</span> I can check them myself instead of raising a support ticket.</p>
+    </div>
+    <div class="prose">
+      <p>All clients' keys lived in one store, so once we opened access to it, the most important rule was that no client could ever see another client's keys. The client is identified through its authentication, never through a request parameter.</p>
+      <ol class="criteria">
+        <li><strong>Given</strong> an authenticated client, <strong>when</strong> it lists signing keys, <strong>then</strong> the API returns only the keys registered to its organisation.</li>
+        <li><strong>Given</strong> an authenticated client, <strong>when</strong> it requests one of its own key IDs, <strong>then</strong> the API returns that key's public information.</li>
+        <li class="criteria-key"><strong>Given</strong> an authenticated client, <strong>when</strong> it requests a key ID that is not registered to its organisation, <strong>then</strong> the API returns "Not Found", whatever the ID.</li>
+        <li><strong>Given</strong> a request without valid authentication, <strong>when</strong> it calls the endpoint, <strong>then</strong> it is rejected with Form3's standard authentication error.</li>
+      </ol>
+      <p>The third criterion is the one I stressed. Without it, a request for someone else's real key could return "Forbidden", which would tell the client that the key exists.</p>
+    </div>
+
+    <figure class="diagram-figure">
+      <svg class="diag" viewBox="0 0 760 470" role="img" aria-label="Sequence diagram: the client sends a signed GET request to the Form3 API; authentication identifies the client; the Platform key store returns only this client's keys. Three branches: the list returns all of this client's keys, one ID returns that key, and any ID not among this client's keys returns Not Found.">
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill: var(--primary)"/></marker>
+          <marker id="ah-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill: var(--secondary)"/></marker>
+        </defs>
+
+        <rect class="node" x="40" y="16" width="140" height="44" rx="10"/>
+        <text class="t-strong" x="110" y="43" text-anchor="middle">Client</text>
+        <rect class="node node--accent" x="310" y="16" width="140" height="44" rx="10"/>
+        <text class="t-strong" x="380" y="43" text-anchor="middle">Form3 API</text>
+        <rect class="node" x="560" y="16" width="160" height="44" rx="10"/>
+        <text class="t-strong" x="640" y="43" text-anchor="middle">Platform key store</text>
+
+        <line x1="110" y1="60" x2="110" y2="452" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 5"/>
+        <line x1="380" y1="60" x2="380" y2="452" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 5"/>
+        <line x1="640" y1="60" x2="640" y2="452" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 5"/>
+
+        <path class="edge edge--accent draw" pathLength="1" d="M110 104 L 376 104" marker-end="url(#ah)"/>
+        <text x="243" y="84" text-anchor="middle">Signed GET /signing_keys</text>
+        <text class="t-muted" x="243" y="98" text-anchor="middle">or /signing_keys/{id}</text>
+
+        <rect x="388" y="118" width="232" height="30" rx="8" style="fill: var(--primary-soft)"/>
+        <text x="504" y="138" text-anchor="middle">Authentication identifies the client</text>
+
+        <path class="edge edge--accent draw" pathLength="1" d="M380 178 L 636 178" marker-end="url(#ah)"/>
+        <text x="508" y="170" text-anchor="middle">Retrieve key(s) for this client</text>
+
+        <rect x="28" y="200" width="704" height="252" rx="14" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+        <rect x="28" y="200" width="44" height="24" rx="6" style="fill: var(--s2)"/>
+        <text class="t-muted" x="50" y="216" text-anchor="middle">alt</text>
+
+        <text class="t-accent" x="86" y="244">List</text>
+        <path class="edge draw" pathLength="1" d="M640 266 L 114 266" marker-end="url(#ah)"/>
+        <text x="377" y="258" text-anchor="middle">All keys of this client: ID, public key, service</text>
+
+        <line x1="28" y1="290" x2="732" y2="290" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="6 5"/>
+        <text class="t-accent" x="86" y="318">One of its own IDs</text>
+        <path class="edge draw" pathLength="1" d="M640 340 L 114 340" marker-end="url(#ah)"/>
+        <text x="377" y="332" text-anchor="middle">That key: ID, public key, service</text>
+
+        <line x1="28" y1="364" x2="732" y2="364" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="6 5"/>
+        <text class="t-accent" x="86" y="392">Any ID not among this client's keys</text>
+        <path class="edge draw" pathLength="1" d="M640 418 L 114 418" marker-end="url(#ah-r)" style="stroke: var(--secondary); stroke-width: 2"/>
+        <text class="t-strong" x="377" y="406" text-anchor="middle">Not Found: the same response for any such ID</text>
+      </svg>
+      <figcaption>How a request flows through the endpoint. The three branches match the acceptance criteria; a request without a valid signature is rejected at the entrance, as for every Form3 API.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="narrative reveal">
+  <div class="container">
+    <h2>The build exposed two gaps in the key data</h2>
+    <div class="prose">
+      <p>By design, the endpoint shows a client every key it has, so whatever was stored would become visible. During the build, the engineers found two things the policy said should not exist.</p>
+    </div>
+    <div class="gaps">
+      <div class="gap">
+        <p class="gap-title">Policy enforcement</p>
+        <p>Active keys older than the 3-month policy were still being accepted.</p>
+        <p class="gap-did"><strong>What I did:</strong> ran an inventory of a few hundred keys, found about 20 out of policy, and coordinated their replacement with Client Success.</p>
+      </div>
+      <div class="gap">
+        <p class="gap-title">Data lifecycle</p>
+        <p>Retired keys had never been deleted, so the new endpoint would have shown them to clients.</p>
+        <p class="gap-did"><strong>What I did:</strong> wrote a new user story so engineers deleted the retired keys and the system matched the documented policy.</p>
+      </div>
+    </div>
+    <div class="prose">
+      <p>Before release we checked again: no keys outside the policy were left, and the retired keys were gone.</p>
+    </div>
+
+    <h3>Security and release checks</h3>
+    <div class="prose">
+      <ul>
+        <li><strong>InfoSec:</strong> early review and approval of the new endpoint and its design, before the build started.</li>
+        <li><strong>Testing:</strong> validated API responses against the acceptance criteria in Postman and added them to the test collections.</li>
+        <li><strong>Documentation:</strong> wrote the endpoint description and examples, published in Form3's public API reference.</li>
+        <li><strong>Release:</strong> internal demo and release approval, plus formal security testing that I coordinated at short notice once I found it was required.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="narrative outcome reveal">
+  <div class="container">
+    <h2>What changed</h2>
+    <div class="prose">
+      <ul>
+        <li class="result-highlight">Read-only access to signing keys shipped to production in the next release, instead of waiting about a year for full key management.</li>
+        <li>The client can check its own keys through the API at any time, without a support ticket.</li>
+        <li>Keys outside the policy were found and resolved before release, and retired keys were deleted.</li>
+        <li>These are the only Platform endpoints in Form3's public API reference.</li>
+      </ul>
+    </div>
+    <figure class="evidence">
+      <img src="../assets/signing-keys-postman.webp" width="1210" height="860" loading="lazy" alt="Form3's public API reference in Postman, collection Form3 API – Production. The Platform folder is open and contains two endpoints, GET /platform/security/signing_keys and GET /platform/security/signing_keys/{id}. The detail pane shows the list endpoint: Get a list of signing keys, their IDs and Public Keys, with Authorization, Content-Type and Date headers.">
+      <figcaption>Evidence: the two signing-key endpoints in Form3's public API reference (Postman), Platform section.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="narrative reveal">
+  <div class="container">
+    <h2>What I learned</h2>
+    <div class="prose">
+      <ul>
+        <li><strong>Bring technical options early.</strong> A read-only view met the immediate client need without unnecessary refactoring.</li>
+        <li><strong>Plan for surprises in existing data.</strong> Legacy data always hides something, so I build time for it into the plan.</li>
+        <li><strong>Map every approval at the start.</strong> Security testing and release approvals belong in the first estimate, not the last week.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<nav class="pager" aria-label="Case study navigation">
+  <div class="container pager-grid">
+    <a class="prev" href="../ai-operating-system/">
+      <span class="dir"><svg class="ph ph-flip" viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg> Previous case study</span>
+      <span class="dest">A personal AI operating system</span>
+    </a>
+    <a class="next" href="../kyc-configuration/">
+      <span class="dir">Next case study <svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span>
+      <span class="dest">KYC configuration across 20+ countries</span>
+    </a>
+  </div>
+</nav>
+
+</main>
+
+<footer class="site-footer" id="contact" aria-labelledby="contact-heading">
+  <div class="container">
+    <h2 id="contact-heading">Get in touch</h2>
+    <p class="footer-line">If any of this sounds like the kind of help your team needs, I'd love to hear from you.</p>
+    <div class="contact-links">
+      <a href="mailto:mariia.vasilyeva@gmail.com">mariia.vasilyeva@gmail.com</a>
+      <a href="https://www.linkedin.com/in/mariia-vasylieva/" target="_blank" rel="noopener">LinkedIn<svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a>
+    </div>
+    <p class="footer-meta">Mariia Vasylieva · Brighton, UK</p>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>
