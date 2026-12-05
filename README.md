@@ -13,10 +13,11 @@ Static multi-page site, live at **https://mariiavasylieva.com** (Cloudflare Work
 ## Structure
 
 ```
-index.html                      Home: hero with funnel animation, 5 case-study tiles, About, contact
+index.html                      Home: hero with funnel animation, 6 case-study tiles, About, contact
 support-workload/index.html     Case study: reducing engineering support load
 planning-system/index.html      Case study: planning system for the department
 ai-operating-system/index.html  Case study: personal AI operating system
+signing-keys-api/index.html     Case study: a client API for signing keys (Form3)
 kyc-configuration/index.html    Case study: KYC configuration
 disaster-recovery/index.html    Case study: disaster recovery framework
 close-brothers/index.html       Tailored page for one application (noindex)
@@ -27,7 +28,7 @@ favicon.svg                     "MV" monogram in petrol
 assets/mariia.jpg               Portrait
 ```
 
-Case study URLs: `/support-workload/`, `/planning-system/`, `/ai-operating-system/`, `/kyc-configuration/`, `/disaster-recovery/`, each cleanly shareable in applications.
+Case study URLs: `/support-workload/`, `/planning-system/`, `/ai-operating-system/`, `/signing-keys-api/`, `/kyc-configuration/`, `/disaster-recovery/`, each cleanly shareable in applications.
 
 ## What the motion layer does
 

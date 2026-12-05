@@ -361,6 +361,7 @@ mark { background: none; color: inherit; }
 .narrative.outcome ::selection { background: var(--secondary); color: var(--on-secondary); }
 .narrative.outcome :focus-visible { outline-color: #FFFFFF; }
 .narrative.outcome + .pager { padding-top: var(--sp-10); }
+.narrative.outcome + .narrative { padding-top: var(--sp-11); }
 
 /* Traits: one surface, no arbitrary dark and light checkerboard */
 .traits li:nth-child(n) { background: var(--s1); color: var(--muted); }
@@ -368,6 +369,46 @@ mark { background: none; color: inherit; }
 
 /* Portrait: soft depth instead of a hard block shadow */
 .portrait { box-shadow: 0 24px 48px -16px rgb(15 61 76 / 0.35); }
+
+/* Six tiles: last row is three, staggered */
+.tiles .tile:nth-child(4) { grid-column: span 4; margin-top: 0; }
+.tiles .tile:nth-child(5) { grid-column: span 4; margin-top: var(--sp-9); }
+.tiles .tile:nth-child(6) { grid-column: span 4; margin-top: var(--sp-12); }
+
+/* Case study tables */
+.table-wrap { margin: var(--sp-6) 0 var(--sp-5); overflow-x: auto; background: var(--s1); border-radius: var(--r-3xl); padding: var(--sp-3) var(--sp-6); }
+.case-table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 24px; }
+.case-table th, .case-table td { text-align: left; vertical-align: top; padding: var(--sp-5) var(--sp-5) var(--sp-5) 0; border-bottom: 1px solid var(--s3); }
+.case-table tr:last-child th, .case-table tr:last-child td { border-bottom: 0; }
+.case-table thead th { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--muted); padding-top: var(--sp-4); padding-bottom: var(--sp-4); }
+.case-table tbody th { font-weight: 600; color: var(--primary-ink); min-width: 10rem; }
+.case-table tbody th span { display: block; font-weight: 400; font-size: 14px; line-height: 20px; color: var(--muted); }
+.case-table td:last-child { font-weight: 500; color: var(--ink); }
+.case-table--options td { white-space: nowrap; }
+.case-table .is-chosen th, .case-table .is-chosen td { color: var(--ink); }
+.case-table .is-chosen td { font-weight: 600; }
+.case-table tbody th span.chosen { display: inline-block; margin-left: var(--sp-3); padding: 0 var(--sp-3); border-radius: var(--r-full); background: var(--secondary); color: var(--on-secondary); font-size: 12px; line-height: 20px; font-weight: 600; vertical-align: 2px; }
+.table-note { max-width: 65ch; font-size: 16px; line-height: 24px; color: var(--muted); }
+.narrative h3 + .table-wrap { margin-top: 0; }
+
+/* User story and acceptance criteria */
+.story { max-width: 65ch; margin: 0 0 var(--sp-8); padding: var(--sp-7); background: var(--primary); border-radius: var(--r-3xl); color: #FFFFFF; }
+.story p { margin: 0 0 var(--sp-3); font-size: 24px; line-height: 32px; font-weight: 500; letter-spacing: -0.015em; }
+.story p:last-child { margin: 0; }
+.story-k { color: var(--result-on-dark); font-weight: 600; }
+ol.criteria { padding-left: var(--sp-6); margin: var(--sp-5) 0 var(--sp-6); }
+ol.criteria li { margin-bottom: var(--sp-4); padding-left: var(--sp-2); }
+ol.criteria li::marker { color: var(--primary-ink); font-weight: 600; }
+ol.criteria strong { font-weight: 600; color: var(--primary-ink); }
+ol.criteria .criteria-key { background: var(--secondary-soft); border-radius: var(--r-xl); padding: var(--sp-4) var(--sp-5); margin-left: calc(-1 * var(--sp-2)); }
+
+/* Two gaps */
+.gaps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5); margin: var(--sp-6) 0; max-width: 960px; }
+.gap { background: var(--s1); border-radius: var(--r-2xl); padding: var(--sp-6); }
+.gap p { margin: 0 0 var(--sp-4); color: var(--ink); }
+.gap-title { font-weight: 600; font-size: 20px; line-height: 28px; letter-spacing: -0.01em; color: var(--primary-ink) !important; }
+.gap .gap-did { margin: 0; padding-top: var(--sp-4); border-top: 1px solid var(--s3); color: var(--muted); }
+.gap-did strong { color: var(--ink); font-weight: 600; }
 
 /* 404 page */
 .tile-404 { font-size: 24px; line-height: 32px; letter-spacing: -0.02em; margin: 0; }
@@ -385,6 +426,15 @@ mark { background: none; color: inherit; }
   .narrative.outcome h2 { font-size: 36px; line-height: 40px; }
   .narrative.outcome .result-highlight { font-size: 24px; line-height: 32px; }
   .pull p { font-size: 30px; line-height: 36px; }
+  .tiles .tile:nth-child(n) { grid-column: auto; margin-top: 0; }
+  .gaps { grid-template-columns: minmax(0, 1fr); }
+  .story { padding: var(--sp-6); }
+  .story p { font-size: 20px; line-height: 28px; }
+  .table-wrap { padding: var(--sp-2) var(--sp-5); }
+  .case-table { font-size: 14px; line-height: 20px; }
+  .case-table tbody th { min-width: 6.5rem; }
+  .case-table th, .case-table td { padding-right: var(--sp-3); }
+  .case-table--options td { white-space: normal; }
 }
 /* ---------- End v2 ---------- */
 
