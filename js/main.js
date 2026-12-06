@@ -189,6 +189,10 @@
   }
   function ease(t) { return 1 - Math.pow(1 - t, 4); }
   function inOut(t) { return t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2; }
+  function inOutSoft(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  /* On a phone the drawing is small, so the move is slower and softer, and the tangle's
+     threads stay visible while they are pulled into place. */
+  var small = window.matchMedia("(max-width: 860px)").matches;
   function lerp(a, b, t) { return a + (b - a) * t; }
   function clamp(t) { return t < 0 ? 0 : t > 1 ? 1 : t; }
   function hex(h) { h = h.replace("#", ""); return [0, 2, 4].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }
@@ -266,10 +270,11 @@
         chaosEdges.forEach(function (ed) { ed.el.setAttribute("stroke-opacity", 0.75 * clamp(t * 1.4 - 0.2)); });
       },
       morph: function (t) {
-        var e = inOut(t);
+        var e = small ? inOutSoft(t) : inOut(t);
         place(e);
-        chaosEdges.forEach(function (ed) { ed.el.setAttribute("stroke-opacity", 0.75 * (1 - clamp(t * 1.6))); });
-        gStruct.setAttribute("opacity", clamp(t * 2 - 0.9));
+        var chaosLeft = small ? 1 - clamp((t - 0.45) * 2.2) : 1 - clamp(t * 1.6);
+        chaosEdges.forEach(function (ed) { ed.el.setAttribute("stroke-opacity", 0.75 * chaosLeft); });
+        gStruct.setAttribute("opacity", small ? clamp(t * 2 - 0.7) : clamp(t * 2 - 0.9));
         nodes.forEach(function (n) {
           n.el.setAttribute("fill", mix(c.chaos, n.last ? c.b : c.a, e));
           n.el.setAttribute("r", n.last ? lerp(5, 14, e) : lerp(5, 6, e));
@@ -298,7 +303,7 @@
       }, 1200);
       return;
     }
-    var D = 1300, H = 500, M = 1800, R = 500, t0 = null, frames = 0, morphFrames = 0, maxGap = 0, last = null;
+    var D = 1300, H = small ? 700 : 500, M = small ? 2800 : 1800, R = 500, t0 = null, frames = 0, morphFrames = 0, maxGap = 0, last = null;
     function frame(ts) {
       if (t0 === null) t0 = ts;
       var t = ts - t0;

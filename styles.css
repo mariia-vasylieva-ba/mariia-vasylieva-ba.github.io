@@ -331,7 +331,7 @@ ol.criteria .criteria-key { background: var(--secondary-soft); border-radius: va
   .hero { padding-bottom: var(--sp-10); }
   .hero-sub, .case-lede { font-size: 18px; line-height: 28px; }
   .hero-grid { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
-  #weave { max-width: 300px; }
+  #weave { max-width: 340px; }
   .tiles { grid-template-columns: minmax(0, 1fr); }
   .tiles .tile:nth-child(n) { grid-column: auto; margin-top: 0; }
   .tile { padding: var(--sp-6); }
