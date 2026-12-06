@@ -164,6 +164,22 @@
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var raf = null;
 
+  /* Hidden diagnostics: open the site with ?debug=motion to see what the animation does on this device */
+  var dbgBox = null, dbgT0 = performance.now(), dbgLines = [];
+  function dbg(msg) {
+    if (!/[?&]debug=motion/.test(location.search)) return;
+    if (!dbgBox) {
+      dbgBox = document.createElement("pre");
+      dbgBox.style.cssText = "position:fixed;left:8px;right:8px;bottom:8px;z-index:99;margin:0;padding:10px 12px;max-height:45vh;overflow:auto;" +
+        "background:#FFFFFF;color:#14201F;font:12px/1.4 ui-monospace,Menlo,monospace;border-radius:12px;box-shadow:0 8px 24px rgb(0 0 0 / .3);white-space:pre-wrap;";
+      document.body.appendChild(dbgBox);
+    }
+    dbgLines.push(Math.round(performance.now() - dbgT0) + "ms  " + msg);
+    dbgBox.textContent = dbgLines.join("\n");
+  }
+  dbg("reduced-motion: " + reduced + " | visibility: " + document.visibilityState + " | prerendering: " + !!document.prerendering);
+  dbg("ua: " + navigator.userAgent);
+
   function rng(seed) { return function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
   function el(name, attrs, parent) {
     var e = document.createElementNS(NS, name);
@@ -271,6 +287,7 @@
     svg.style.transition = "";
     svg.style.opacity = "";
     var v = buildFunnel(colours());
+    dbg("play() started, path: " + (reduced ? "CROSS-FADE (reduced motion)" : "FULL ANIMATION"));
     if (reduced) {
       /* No movement: show the tangle, then cross-fade to the funnel. */
       v.draw(1);
@@ -281,10 +298,15 @@
       }, 1200);
       return;
     }
-    var D = 1300, H = 500, M = 1800, R = 500, t0 = null;
+    var D = 1300, H = 500, M = 1800, R = 500, t0 = null, frames = 0, morphFrames = 0, maxGap = 0, last = null;
     function frame(ts) {
       if (t0 === null) t0 = ts;
       var t = ts - t0;
+      frames++;
+      if (last !== null && ts - last > maxGap) maxGap = ts - last;
+      last = ts;
+      if (t > D + H && t < D + H + M) morphFrames++;
+      if (t >= D + H + M + R) dbg("animation done: " + frames + " frames in " + Math.round(t) + "ms, " + morphFrames + " frames while moving, longest gap " + Math.round(maxGap) + "ms");
       v.draw(clamp(t / D));
       if (t > D + H) v.morph(clamp((t - D - H) / M));
       if (t > D + H + M) v.reveal(clamp((t - D - H - M) / R));
@@ -301,7 +323,10 @@
   function canStart() {
     return !started && fontsDone && onScreen && document.visibilityState === "visible" && !document.prerendering;
   }
-  function tryStart() { if (canStart()) { started = true; play(); } }
+  function tryStart() {
+    dbg("tryStart: fonts=" + fontsDone + " onScreen=" + onScreen + " visibility=" + document.visibilityState + " started=" + started);
+    if (canStart()) { started = true; play(); }
+  }
 
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(function (entries) {
