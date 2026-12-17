@@ -20,10 +20,9 @@ ai-operating-system/index.html  Case study: personal AI operating system
 signing-keys-api/index.html     Case study: a client API for signing keys (Form3)
 kyc-configuration/index.html    Case study: KYC configuration
 disaster-recovery/index.html    Case study: disaster recovery framework
-close-brothers/index.html       Tailored page for one application (noindex)
 styles.css                      Shared design system: tokens at the top, one rule per thing, no override layers;
                                 blog styles are appended from tools/blog/blog.css by the blog generator
-assets/share-card.png           Link preview image (og:image) for the home page and the tailored notes
+assets/share-card.png           Link preview image (og:image) for the home page
 assets/share/                   One preview card per case study and blog page, made by tools/share/make_cards.py
 js/main.js                      Header state, scroll reveals, stat counters, diagram draw-in, hero animation
 js/analytics.js                 GoatCounter visit + event tracking

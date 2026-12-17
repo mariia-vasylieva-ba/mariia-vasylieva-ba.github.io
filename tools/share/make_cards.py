@@ -34,6 +34,16 @@ CASES = {
     "blog/index.html": ("Blog", "Notes from the messy middle",
                         "What I'm building, testing and reading"),
 }
+
+# Numbers from each case study's "at a glance" strip, with short labels for the card
+STATS = {
+    "support-workload/index.html": [("10 → 2", "developer days a month on support"), ("4,000+", "Slack queries analysed"), ("2 hrs", "analysis per team, down from 2 months")],
+    "planning-system/index.html": [("9", "teams planning on one system"), ("2 hrs", "to answer a data request, vs ~1 week"), ("12 mo", "as the department's standard")],
+    "signing-keys-api/index.html": [("2 days", "estimate, vs ~2 months for full key management"), ("~20", "keys outside policy, fixed before release"), ("1st", "client-facing API from the Platform team")],
+    "disaster-recovery/index.html": [("1", "guide for DR scenarios and behaviour"), ("2", "major cloud outages in 2025"), ("0", "customer impact, as Form3 reported")],
+    "kyc-configuration/index.html": [("20+", "jurisdictions configured"), ("2", "regions: LATAM and APAC"), ("1", "BPMN platform for every country")],
+    "ai-operating-system/index.html": [("15 min", "for two tailored applications, was ~1 hour each"), ("31", "applications in October and early November"), ("£38", "a month to run")],
+}
 for p in POSTS:
     CASES[f"blog/{p['slug']}/index.html"] = (f"Blog · {p['tag']}", p["title"], None)
 
@@ -55,6 +65,36 @@ def funnel_svg():
     dots.append(f'<circle cx="{end[0]}" cy="{end[1]}" r="11" fill="#F07A9E"/>')
     return (f'<svg width="380" height="280" viewBox="-12 -140 380 280">'
             f'<g fill="none" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.9">{"".join(paths)}</g>{"".join(dots)}</svg>')
+
+
+def stats_html(label, title, stats):
+    size = 56 if len(title) <= 34 else 48
+    cells = "".join(
+        f'<div class="st"><b>{html.escape(n)}</b><span>{html.escape(t)}</span></div>' for n, t in stats)
+    return f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face {{ font-family: G; src: url("file://{FONT_DIR}/Geist-Medium.ttf"); font-weight: 500; }}
+@font-face {{ font-family: G; src: url("file://{FONT_DIR}/Geist-SemiBold.ttf"); font-weight: 600; }}
+@font-face {{ font-family: G; src: url("file://{FONT_DIR}/Geist-Regular.ttf"); font-weight: 400; }}
+html, body {{ margin: 0; }}
+body {{ width: 1200px; height: 630px; background: #0F3D4C; color: #FFFFFF; font-family: G, sans-serif; position: relative; overflow: hidden; }}
+.who {{ position: absolute; left: 72px; top: 56px; }}
+.who b {{ display: block; font-weight: 600; font-size: 24px; line-height: 30px; }}
+.who span {{ display: block; margin-top: 4px; font-size: 20px; line-height: 26px; color: #9FB4BB; }}
+.mark {{ position: absolute; right: 64px; top: 40px; transform: scale(0.62); transform-origin: top right; }}
+.main {{ position: absolute; left: 72px; top: 176px; width: 820px; }}
+.label {{ font-weight: 500; font-size: 22px; line-height: 28px; color: #F07A9E; margin: 0 0 12px; }}
+h1 {{ margin: 0; font-weight: 600; font-size: {size}px; line-height: 1.08; letter-spacing: -0.03em; text-wrap: balance; }}
+.stats {{ position: absolute; left: 72px; right: 72px; bottom: 64px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; padding-top: 24px; border-top: 3px solid #F07A9E; }}
+.st b {{ display: block; font-weight: 600; font-size: 52px; line-height: 56px; letter-spacing: -0.03em; white-space: nowrap; }}
+.st span {{ display: block; margin-top: 8px; font-size: 20px; line-height: 26px; color: #C9D6DA; }}
+.url {{ position: absolute; right: 72px; bottom: 24px; font-size: 18px; line-height: 22px; color: #9FB4BB; }}
+</style></head><body>
+<div class="who"><b>Mariia Vasylieva</b><span>Senior business analyst · data, process redesign and AI automation</span></div>
+<div class="mark">{funnel_svg()}</div>
+<div class="main"><p class="label">{html.escape(label)}</p><h1>{html.escape(title)}</h1></div>
+<div class="stats">{cells}</div>
+<div class="url">mariiavasylieva.com</div>
+</body></html>"""
 
 
 def card_html(label, title, result):
@@ -97,7 +137,11 @@ def main():
         b = p.chromium.launch(executable_path=os.environ.get("CHROME", "/usr/bin/google-chrome"), args=["--no-sandbox"])
         pg = b.new_page(viewport={"width": 1200, "height": 630})
         for page, (label, title, result) in CASES.items():
-            open(tmp, "w").write(card_html(label, title, result))
+            if page in STATS:
+                open(tmp, "w").write(stats_html(label, title, STATS[page]))
+                result = "; ".join(f"{n} {t}" for n, t in STATS[page])
+            else:
+                open(tmp, "w").write(card_html(label, title, result))
             pg.goto("file://" + tmp)
             pg.evaluate("document.fonts.ready")
             pg.wait_for_timeout(150)
