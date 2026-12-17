@@ -488,3 +488,20 @@ ol.criteria .criteria-key { background: var(--secondary-soft); border-radius: va
   .brain-diag { padding: var(--sp-3); }
 }
 /* ---------- End blog ---------- */
+
+/* LinkedIn button in the top menu */
+.nav-links a.nav-li { display: inline-flex; align-items: center; gap: var(--sp-3); margin-left: var(--sp-3); padding: var(--sp-2) var(--sp-4) var(--sp-2) var(--sp-2); background: var(--primary); color: #FFFFFF; }
+.nav-links a.nav-li:hover { background: var(--wide-bg, var(--primary)); color: #FFFFFF; }
+.li-mark { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: var(--r-full); background: #FFFFFF; color: var(--primary); font-weight: 700; font-size: 14px; line-height: 1; letter-spacing: -0.02em; }
+@media (max-width: 480px) {
+  .nav-links a { padding: var(--sp-3) 5px; }
+  .nav-links a.nav-li { margin-left: var(--sp-1); padding: 0; background: none; }
+  .nav-links a.nav-li .li-text { display: none; }
+  .nav-links a.nav-li .li-mark { width: 32px; height: 32px; background: var(--primary); color: #FFFFFF; }
+}
+@media (max-width: 380px) {
+  .nav { padding-left: var(--sp-3); gap: var(--sp-2); }
+  .nav-name { font-size: 14px; }
+  .nav-links a { padding: var(--sp-3) 4px; font-size: 13px; }
+  .nav-links a.nav-li .li-mark { width: 30px; height: 30px; }
+}

@@ -67,6 +67,7 @@ def head(title, desc, url, up, kind="website"):
       <a href="{up}blog/" aria-current="page">Blog</a>
       <a href="{up}#about">About</a>
       <a href="#contact">Contact</a>
+      <a class="nav-li" href="https://www.linkedin.com/in/mariia-vasylieva/" target="_blank" rel="noopener" aria-label="LinkedIn profile (opens in a new tab)"><span class="li-mark" aria-hidden="true">in</span><span class="li-text">LinkedIn</span></a>
     </div>
   </nav>
 </header>
