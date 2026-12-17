@@ -25,6 +25,9 @@ def words(body):
 
 def head(title, desc, url, up, kind="website"):
     t, d = html.escape(title), html.escape(desc)
+    # Each blog page has its own preview card, made by tools/share/make_cards.py
+    card = url.replace(DOMAIN + "/", "").strip("/").replace("/", "-") or "home"
+    img = f"{DOMAIN}/assets/share/{card}.png"
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -39,12 +42,12 @@ def head(title, desc, url, up, kind="website"):
 <meta property="og:title" content="{t}">
 <meta property="og:description" content="{d}">
 <meta property="og:type" content="{kind}">
-<meta property="og:image" content="https://mariiavasylieva.com/assets/share-card.png">
+<meta property="og:image" content="{img}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Mariia Vasylieva, senior business analyst: I help teams find where they lose time, and fix it.">
+<meta property="og:image:alt" content="{t}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://mariiavasylieva.com/assets/share-card.png">
+<meta name="twitter:image" content="{img}">
 <meta name="theme-color" content="#0F3D4C">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -64,6 +67,7 @@ def head(title, desc, url, up, kind="website"):
       <a href="{up}blog/" aria-current="page">Blog</a>
       <a href="{up}#about">About</a>
       <a href="#contact">Contact</a>
+      <a class="nav-li" href="https://www.linkedin.com/in/mariia-vasylieva/" target="_blank" rel="noopener" aria-label="LinkedIn profile (opens in a new tab)"><span class="li-mark" aria-hidden="true">in</span><span class="li-text">LinkedIn</span></a>
     </div>
   </nav>
 </header>
