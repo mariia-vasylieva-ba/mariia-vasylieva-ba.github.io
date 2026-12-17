@@ -23,7 +23,8 @@ disaster-recovery/index.html    Case study: disaster recovery framework
 close-brothers/index.html       Tailored page for one application (noindex)
 styles.css                      Shared design system: tokens at the top, one rule per thing, no override layers;
                                 blog styles are appended from tools/blog/blog.css by the blog generator
-assets/share-card.png           Link preview image (og:image) used by every page
+assets/share-card.png           Link preview image (og:image) for the home page and the tailored notes
+assets/share/                   One preview card per case study and blog page, made by tools/share/make_cards.py
 js/main.js                      Header state, scroll reveals, stat counters, diagram draw-in, hero animation
 js/analytics.js                 GoatCounter visit + event tracking
 favicon.svg                     "MV" monogram in petrol
